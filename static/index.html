@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>alScreen · NSE setups</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">alScreen <span class="muted">NSE · Nifty 500</span></div>
+  <div class="status">
+    <span id="mkt" class="pill">—</span>
+    <span id="clock" class="muted"></span>
+    <span id="fresh" class="muted"></span>
+  </div>
+  <div class="actions">
+    <div class="search">
+      <input id="q" placeholder="Search symbol…" autocomplete="off" spellcheck="false">
+      <div id="qres" class="dropdown hidden"></div>
+    </div>
+    <div class="bellwrap">
+      <button id="bell" title="Alerts">Alerts <span id="nalerts" class="nbadge hidden"></span></button>
+      <div id="alertpanel" class="dropdown alertpanel hidden"></div>
+    </div>
+    <button id="refresh" title="Pull fresh prices now">Refresh</button>
+  </div>
+</header>
+
+<section id="indices" class="indices"></section>
+
+<div id="boot" class="boot hidden"><div class="spinner"></div><div id="bootmsg"></div></div>
+
+<main class="grid">
+  <section class="left">
+    <div class="card next" id="next"></div>
+    <div class="regime card" id="regime"></div>
+
+    <nav class="tabs" id="tabs"></nav>
+    <div class="setup-info" id="setupinfo"></div>
+    <div class="card bt" id="bt"></div>
+    <div class="table-wrap card">
+      <table id="tbl">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+      <div id="empty" class="empty hidden"></div>
+    </div>
+
+    <h3 class="section">Sectors <span class="muted">▲ leading (top 30% by 3M) · median 1M return · today · % above EMA50</span></h3>
+    <div class="card sectors" id="sectors"></div>
+
+    <h3 class="section">Market news <span class="muted">headlines for context; the journal's rules never read them</span></h3>
+    <div class="card newslist" id="mnews"></div>
+  </section>
+
+  <aside class="right">
+    <div class="card chartcard">
+      <div class="chart-head">
+        <div>
+          <div class="sym"><button id="star" class="star" title="Add to watchlist">☆</button><span id="csym">—</span> <span id="cname" class="muted"></span></div>
+          <div class="px"><span id="cpx"></span> <span id="cchg"></span> <span id="ctrend" class="tag"></span></div>
+        </div>
+        <div class="tf" id="tf">
+          <button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="1d" class="on">D</button><button data-tf="1wk">W</button>
+        </div>
+      </div>
+      <div class="legend"><span class="l20">EMA20</span><span class="l50">EMA50</span><span class="l200">EMA200</span><span class="lp hidden" id="lplan">— entry · stop · target</span></div>
+      <div id="chart" class="chart"></div>
+      <div id="rsichart" class="rsichart"></div>
+      <div id="chartmsg" class="chartmsg hidden"></div>
+    </div>
+
+    <div class="card" id="plancard"></div>
+    <div class="card" id="pointers"></div>
+    <div class="card newslist" id="snews"></div>
+    <div class="card stats" id="stats"></div>
+  </aside>
+</main>
+
+<footer class="muted foot">
+  Prices: Yahoo Finance (may lag a few minutes). Indices, delivery %, events: NSE. Screen hits are candidates for review, not advice.
+  Sizing assumes <span id="acct"></span>.
+</footer>
+
+<script src="/static/vendor/lightweight-charts.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
