@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.ALS_STATIC = true;</script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0d14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>alScreen · NSE setups</title>
+<link rel="stylesheet" href="static/style.css?v=202612182332">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">aS</span><div><b>alScreen</b><small>NSE swing research</small></div></div>
+  <nav class="views" id="views">
+    <button data-v="portfolio"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>Portfolio</span></button>
+    <button data-v="balanced"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6.5 4.5"/></svg><span>70/30</span></button>
+    <button data-v="screener"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg><span>Screener</span></button>
+    <button data-v="market"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Market</span></button>
+  </nav>
+  <div class="status">
+    <span id="mkt" class="pill">—</span>
+    <span id="clock" class="muted"></span>
+    <span id="fresh" class="muted"></span>
+  </div>
+  <div class="actions">
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" placeholder="Search any NSE stock" autocomplete="off" spellcheck="false">
+      <div id="qres" class="dropdown hidden"></div>
+    </div>
+    <div class="bellwrap">
+      <button id="bell" class="icon" title="Alerts"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/></svg><span id="nalerts" class="nbadge hidden"></span></button>
+      <div id="alertpanel" class="dropdown alertpanel hidden"></div>
+    </div>
+    <button id="refresh" class="icon" title="Pull fresh prices now"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></svg></button>
+  </div>
+</header>
+
+<div id="boot" class="boot hidden"><div class="spinner"></div><div id="bootmsg"></div></div>
+
+<main class="grid">
+  <section class="left">
+
+    <div class="view" data-view="portfolio">
+      <div class="vhead"><h2>Portfolio</h2><p>System A paper journal: what it will do at the next open, and how its holdings are doing.</p></div>
+      <div class="card next" id="next"></div>
+      <div class="card jrnl" id="journal"></div>
+    </div>
+
+    <div class="view" data-view="balanced">
+      <div class="vhead"><h2>70/30 portfolio</h2><p>Forward test B: 70% follows system A's paper trades, 30% holds the GOLDBEES gold ETF, rebalanced every quarter.</p></div>
+      <div class="card" id="jb"></div>
+    </div>
+
+    <div class="view" data-view="screener">
+      <div class="vhead"><h2>Screener</h2><p>Today's candidates for each tested setup. Tap a row to open its chart and trade plan.</p></div>
+      <nav class="tabs" id="tabs"></nav>
+      <div class="setup-info" id="setupinfo"></div>
+      <div class="table-wrap card">
+        <table id="tbl">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+        <div id="empty" class="empty hidden"></div>
+      </div>
+      <div class="card bt" id="bt"></div>
+    </div>
+
+    <div class="view" data-view="market">
+      <div class="vhead"><h2>Market</h2><p>Indices, breadth (which decides whether the system is in the market), sectors and headlines.</p></div>
+      <section id="indices" class="indices"></section>
+      <div class="card" id="global"></div>
+      <div class="regime card" id="regime"></div>
+      <div class="card">
+        <div class="ch"><h4>Sectors</h4><span>▲ leading = top 30% by 3-month return · 1M median · today · % above EMA50</span></div>
+        <div class="sectors" id="sectors"></div>
+      </div>
+      <div class="card newslist">
+        <div class="ch"><h4>Market news</h4><span>context only; trading rules never read headlines</span></div>
+        <div id="mnews"></div>
+      </div>
+    </div>
+
+    <footer class="muted foot">
+      Prices: Yahoo Finance (may lag a few minutes). Indices, delivery %, events: NSE. Screen hits are candidates for review, not advice.
+      Sizing assumes <span id="acct"></span>.
+    </footer>
+  </section>
+
+  <aside class="right" id="detail">
+    <div class="sheetbar"><button id="closedetail" class="icon" title="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span>Stock detail</span></div>
+    <div class="card chartcard">
+      <div class="chart-head">
+        <div>
+          <div class="sym"><button id="star" class="star" title="Add to watchlist">☆</button><span id="csym">—</span></div>
+          <div id="cname" class="cname muted"></div>
+          <div class="px"><span id="cpx"></span> <span id="cchg"></span> <span id="ctrend" class="tag"></span></div>
+        </div>
+        <div class="tf seg" id="tf">
+          <button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="1d" class="on">D</button><button data-tf="1wk">W</button>
+        </div>
+      </div>
+      <div class="legend"><span class="l20">EMA20</span><span class="l50">EMA50</span><span class="l200">EMA200</span><span class="lp hidden" id="lplan">- - entry · stop · target</span></div>
+      <div id="chart" class="chart"></div>
+      <div id="rsichart" class="rsichart"></div>
+      <div id="chartmsg" class="chartmsg hidden"></div>
+    </div>
+
+    <div class="card" id="plancard"></div>
+    <div class="card" id="pointers"></div>
+    <div class="card newslist" id="snews"></div>
+    <div class="card stats" id="stats"></div>
+  </aside>
+</main>
+
+<script src="static/vendor/lightweight-charts.js?v=202612182332"></script>
+<script src="static/app.js?v=202612182332"></script>
+</body>
+</html>
